@@ -13,6 +13,10 @@ themes, or match your operating system’s colours.
 
 ## See it in action
 
+![Accent’s character picker showing alternatives for a, with á selected](preview.png)
+
+Hold a letter to see its accents and symbols, select a character, and keep typing.
+
 Watch Accent turn a held letter into an accented character, then explore the typing
 and language settings in this **89-second demo on Omarchy**.
 
@@ -25,7 +29,7 @@ frame from the recording; click it to open the full video.
 
 ### Theme picker
 
-![Accent’s Appearance settings with all six button designs and Match operating system; Aurora glass selected](assets/theme-picker.png)
+![Accent’s Appearance settings with all six button designs and Match operating system; Aurora glass selected](assets/accent-settings.png)
 
 Choose a design in **Settings → Appearance**. The bar icon, character selector and
 settings window share the choice; changes apply immediately and save automatically.

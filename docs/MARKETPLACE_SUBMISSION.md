@@ -34,7 +34,7 @@ Language selection, theme-aware settings and bar controls make it fit Omarchy.
 Accent is an independent MIT-licensed derivative of Victor Masson's QuickAccent,
 with the original license and attribution preserved. One root manifest exposes
 plugin bjl.accent; its QML entry point is dist/omarchy/BarWidget.qml. The preview is
-an original screenshot of the Accent settings UI, without third-party window content.
+a user-supplied capture of Accent’s character picker with á selected. The settings screenshot is retained as a secondary image in the README.
 
 Manual setup is required: the bar controls an Accent user daemon installed separately
 from this same repository. The bar neither downloads code nor requests elevation.
