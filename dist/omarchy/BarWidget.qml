@@ -3,6 +3,7 @@ import QtQuick.Controls as Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Theme.js" as AccentTheme
 
@@ -124,8 +125,8 @@ BarWidget {
             height: width
             visible: root.systemTheme
             radius: width * 0.21
-            color: Color.background
-            border.color: Color.accent
+            color: Commons.Color.background
+            border.color: Commons.Color.accent
             border.width: 1
             scale: button.pressScale
             Text {
@@ -135,7 +136,7 @@ BarWidget {
                 font.family: Style.font.family
                 font.pixelSize: parent.height * 0.78
                 font.bold: true
-                color: Color.foreground
+                color: Commons.Color.foreground
             }
         }
         dimmed: !root.running
@@ -163,7 +164,7 @@ BarWidget {
             Text {
                 textFormat: Text.PlainText
                 text: "Accent · " + (root.running ? "Running" : root.serviceState)
-                color: Color.foreground
+                color: Commons.Color.foreground
                 font.family: Style.font.family
                 font.pixelSize: Style.font.body
             }
@@ -182,13 +183,13 @@ BarWidget {
                     contentItem: Text {
                         textFormat: Text.PlainText
                         text: parent.text
-                        color: Color.foreground
+                        color: Commons.Color.foreground
                         font.family: Style.font.family
                         font.pixelSize: Style.font.body
                         verticalAlignment: Text.AlignVCenter
                     }
                     background: Rectangle {
-                        color: parent.hovered ? Color.selection : Color.background
+                        color: parent.hovered ? Style.hoverFill : Commons.Color.background
                         radius: Style.space(4)
                     }
                     onClicked: { root.request(modelData.action); root.close() }
@@ -200,7 +201,7 @@ BarWidget {
                 visible: root.error.length > 0
                 text: root.error
                 wrapMode: Text.Wrap
-                color: Color.foreground
+                color: Commons.Color.foreground
             }
         }
     }
