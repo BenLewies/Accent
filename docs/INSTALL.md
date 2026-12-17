@@ -74,6 +74,13 @@ legacy Linux device backend and still requires separately configured device acce
 The old `dist/linux/install.py` and `setup-input.sh` remain legacy maintenance tools;
 they are not invoked by the plugin or the supported installation command.
 
+The legacy installer's device-access prompt accepts only the reviewed helper's
+pinned SHA-256. It captures the helper before authentication and verifies that
+snapshot again in isolated system Python after elevation. The privileged process
+executes the captured bytes, never reopens the checkout path, and supplies Bash
+with a fixed system PATH and no startup-file environment. A changed helper fails
+closed; changing its checksum requires reviewing the helper changes as well.
+
 ## Troubleshooting
 
 - **No icon:** check `omarchy plugin list --json`; enable `bjl.accent` and choose a bar position.

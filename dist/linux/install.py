@@ -25,6 +25,20 @@ BUILD_PACKAGES = ['base-devel', 'rust', 'pkgconf', 'libxkbcommon-x11', 'libxcurs
 NOTICES = ['LICENSE', 'NOTICE.md', 'THIRD_PARTY_NOTICES.md', 'RUST_DEPENDENCY_LICENSES.txt']
 MAX_ARCHIVE = 150 * 1024 * 1024
 MAX_UNPACKED = 300 * 1024 * 1024
+# Update only after reviewing changes to the legacy device-access helper.
+INPUT_SETUP_SHA256 = 'f38930e04bb70bcfd4a37b91a6e77192deb17a63aa8ec96c8a3ded9855012be5'
+# Run system Python in isolated mode, never importing from the checkout. Verify
+# the captured bytes again on the privileged side, then execute those same bytes.
+INPUT_SETUP_RUNNER = f'''
+import hashlib
+import os
+import sys
+source = bytes.fromhex(sys.argv[1])
+if hashlib.sha256(source).hexdigest() != {INPUT_SETUP_SHA256!r}:
+    sys.exit('Accent device setup checksum mismatch; nothing was executed')
+os.execve('/usr/bin/bash', ['bash', '--noprofile', '--norc', '-c', source.decode('utf-8')],
+          {{'PATH': '/usr/bin:/bin', 'LANG': 'C'}})
+'''
 
 
 def run(*args, check=True, timeout=60, **kwargs):
@@ -184,13 +198,19 @@ def dependencies(from_source):
 def configure_input(root):
     if input_access():
         return
+    # Read once before authentication. Never ask root to reopen a mutable path,
+    # even after a successful checksum check in the unprivileged process.
+    source = (root / 'dist/linux/setup-input.sh').read_bytes()
+    if hashlib.sha256(source).hexdigest() != INPUT_SETUP_SHA256:
+        raise RuntimeError('Device setup helper checksum mismatch; administrator access was not requested')
     print('Accent needs access to keyboard devices and a virtual keyboard.\n'
           'The administrator prompt grants access to the active local session;\n'
           'it does not add you to the input group or require a reboot.', flush=True)
-    elevation = 'sudo' if sys.stdin.isatty() and sys.stdout.isatty() else 'pkexec'
+    elevation = '/usr/bin/sudo' if sys.stdin.isatty() and sys.stdout.isatty() else '/usr/bin/pkexec'
     if not shutil.which(elevation):
         raise RuntimeError('Cannot request administrator access: ' + elevation + ' is missing')
-    run(elevation, 'bash', root / 'dist/linux/setup-input.sh', timeout=120)
+    run(elevation, '/usr/bin/python3', '-I', '-c', INPUT_SETUP_RUNNER,
+        source.hex(), cwd='/', timeout=120)
     if not input_access():
         raise RuntimeError('Keyboard access is not ready. Keep the local session active and rerun the installer; no success was reported')
 
