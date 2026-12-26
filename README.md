@@ -29,7 +29,7 @@ frame from the recording; click it to open the full video.
 
 ### Theme picker
 
-![Accent’s Appearance settings with all six button designs and Match operating system; Aurora glass selected](assets/accent-settings.png)
+![Accent’s Appearance settings with all six button designs and Match operating system; Aurora glass selected](docs/accent-settings.png)
 
 Choose a design in **Settings → Appearance**. The bar icon, character selector and
 settings window share the choice; changes apply immediately and save automatically.
